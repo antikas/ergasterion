@@ -122,7 +122,7 @@ def _emitted_digest() -> str:
 
 
 def _dbt(*arguments: str) -> subprocess.CompletedProcess:
-    executable = Path(sys.executable).resolve().parent / ("dbt.exe" if os.name == "nt" else "dbt")
+    executable = Path(sys.executable).absolute().parent / ("dbt.exe" if os.name == "nt" else "dbt")
     assert executable.is_file(), (
         f"the executed lane needs the dbt executable beside the interpreter: {executable}"
     )

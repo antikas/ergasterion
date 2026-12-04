@@ -529,7 +529,7 @@ def test_no_snowflake_dispatch_branch_survives_in_the_macros_the_route_calls() -
 
 
 def _dbt_executable() -> Path:
-    candidate = Path(sys.executable).resolve().parent / ("dbt.exe" if os.name == "nt" else "dbt")
+    candidate = Path(sys.executable).absolute().parent / ("dbt.exe" if os.name == "nt" else "dbt")
     assert candidate.is_file(), (
         f"the executed DuckDB lane needs the dbt executable beside the interpreter: {candidate}"
     )

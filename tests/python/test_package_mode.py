@@ -203,7 +203,7 @@ def main() -> int:
         # every one of them at the exact pin from pyproject.toml.
         pins_probe = (
             "from importlib import metadata as im\n"
-            "want = {'pydantic': '2.13.4', 'rfc8785': '0.1.4', 'tzdata': '2026.2', 'cryptography': '49.0.0'}\n"
+            "want = {'pydantic': '2.13.4', 'rfc8785': '0.1.4', 'tzdata': '2026.2', 'cryptography': '51.0.1'}\n"
             "bad = [f'{n}: installed {im.version(n)}, want {v}' for n, v in want.items() if im.version(n) != v]\n"
             "import sys\n"
             "sys.exit('; '.join(bad)) if bad else print('pinned base dependency versions OK')\n"

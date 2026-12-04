@@ -143,7 +143,7 @@ want = {
     "pydantic": "2.13.4",
     "rfc8785": "0.1.4",
     "tzdata": "2026.2",
-    "cryptography": "49.0.0",
+    "cryptography": "51.0.1",
     "duckdb": "1.5.5",
     "dbt-core": "1.11.12",
     "dbt-duckdb": "1.11.0",

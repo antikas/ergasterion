@@ -110,7 +110,7 @@ def _ergasterion(root: Path, *arguments: str) -> tuple[int, str]:
 def _dbt(root: Path, *arguments: str) -> tuple[int, str]:
     """One real ``dbt`` command against a copied estate."""
 
-    executable = Path(sys.executable).resolve().parent / ("dbt.exe" if os.name == "nt" else "dbt")
+    executable = Path(sys.executable).absolute().parent / ("dbt.exe" if os.name == "nt" else "dbt")
     if not executable.is_file():
         executable = Path(shutil.which("dbt") or "dbt")
     environment = dict(os.environ)

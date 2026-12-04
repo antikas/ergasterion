@@ -39,30 +39,11 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = REPO_ROOT / "tests" / "fixtures" / "delivery_freshness"
 CASES_PATH = FIXTURE / "cases.json"
 MACRO_SRC = REPO_ROOT / "macros" / "source_delivery.sql"
-STOCK_FRESHNESS = (
-    Path(sys.prefix)
-    / "Lib"
-    / "site-packages"
-    / "dbt"
-    / "include"
-    / "global_project"
-    / "macros"
-    / "adapters"
-    / "freshness.sql"
-)
-if not STOCK_FRESHNESS.is_file():
-    STOCK_FRESHNESS = (
-        REPO_ROOT
-        / ".venv"
-        / "Lib"
-        / "site-packages"
-        / "dbt"
-        / "include"
-        / "global_project"
-        / "macros"
-        / "adapters"
-        / "freshness.sql"
-    )
+# The installed dbt Core names its own global project directory, so the stock macro is found
+# under any venv layout (Windows Lib/site-packages, POSIX lib/pythonX.Y/site-packages).
+from dbt.include.global_project import PACKAGE_PATH as _DBT_GLOBAL_PROJECT  # noqa: E402
+
+STOCK_FRESHNESS = Path(_DBT_GLOBAL_PROJECT) / "macros" / "adapters" / "freshness.sql"
 
 
 def _fail(msg: str, proc: subprocess.CompletedProcess | None = None) -> int:
