@@ -214,7 +214,7 @@ def _aggregation_step(document: dict) -> dict:
 
 
 def _dbt_executable() -> Path:
-    candidate = Path(sys.executable).resolve().parent / ("dbt.exe" if os.name == "nt" else "dbt")
+    candidate = Path(sys.executable).absolute().parent / ("dbt.exe" if os.name == "nt" else "dbt")
     assert candidate.is_file(), (
         f"the executed DuckDB lane needs the dbt executable beside the interpreter: {candidate}"
     )

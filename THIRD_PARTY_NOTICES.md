@@ -36,7 +36,7 @@ package and reproduced here by licence family. The full text of every family in 
 - tzdata 2026.2 -- Apache License 2.0. `LICENSES/Apache-2.0.txt`.
 - dbt-core 1.11.12, dbt-duckdb 1.11.0, dbt-bigquery 1.11.3 -- Apache License 2.0.
   `LICENSES/Apache-2.0.txt`.
-- cryptography 49.0.0 -- dual-licensed Apache License 2.0 OR BSD 3-Clause; recorded here under
+- cryptography 51.0.1 -- dual-licensed Apache License 2.0 OR BSD 3-Clause; recorded here under
   the BSD 3-Clause option. `LICENSES/BSD-3-Clause.txt`.
 
 ## D2 (diagram rendering tool)
